@@ -1,0 +1,9 @@
+# OMC / Claude Code 세션 상태 (에이전트 로컬 작업 파일, 매뉴얼 콘텐츠 아님)
+**/.omc/*
+
+# OneDrive / MS Office 임시 파일
+~$*
+*.tmp
+
+# 로컬 폴더 전용 인덱스 (Wiki에서는 Home.md가 같은 역할을 대신함)
+README.md
