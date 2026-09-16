@@ -224,4 +224,4 @@ MS365 로그인 완료 후 인증 토큰은 로컬 파일(`token_cache.bin`)에 
 
 ---
 
-**함께 보기** → [Day 3. Skills · Subagents · MCP와 크롤링](./03-스킬-서브에이전트-크롤링.md)
+**함께 보기** → [Day 3. Skills · Subagents · MCP와 크롤링](./03-스킬-서브에이전트-크롤링)
