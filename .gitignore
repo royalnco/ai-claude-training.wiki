@@ -7,3 +7,20 @@
 
 # 로컬 폴더 전용 인덱스 (Wiki에서는 Home.md가 같은 역할을 대신함)
 README.md
+
+# 비밀정보
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+credentials.json
+serviceAccount*.json
+
+# 빌드 산출물 / 로그
+node_modules/
+dist/
+build/
+*.log
