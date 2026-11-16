@@ -24,9 +24,8 @@ Day 3에서 배운 것처럼, MCP 연결(토큰 발급·인증 등)은 혼자 �
 
 ## 1. 사전 확인
 
-
-| 항목        | 확인 방법          | 필요 버전 |
-| ------------- | -------------------- | ----------- |
+| 항목        | 확인 방법            | 필요 버전 |
+| ----------- | -------------------- | --------- |
 | Python      | `python --version` | 3.11 이상 |
 | Claude Code | `claude --version` | 최신      |
 
@@ -62,6 +61,29 @@ git clone https://github.com/royalnco/royal-mcp.git
 - `royalnco` 조직 저장소이므로 GitHub 계정이 royalnco 조직에 접근 권한이 있어야 합니다. 권한이 없으면 **정보관리팀**에 초대를 요청하세요.
 
 > 막히면 그냥 Claude에게 "royalnco/royal-mcp 저장소 복제하는 것 도와줘"라고 해도 됩니다.
+
+**Claude에게 설치까지 한 번에 맡기기**
+
+저장소 주소만 알려 주면 Claude가 복제부터 패키지 설치, Claude Code 연결까지 알아서 진행합니다. 이 방법을 쓰면 3~5단계를 직접 하지 않아도 됩니다.
+
+> **시작하기 전에** `TENANT_ID`·`CLIENT_ID` 값을 **정보관리팀에 문의하여 미리 받아 두세요.** 설치 도중 Claude가 이 값을 물어보며, 값이 없으면 MCP 등록 단계에서 진행이 멈춥니다.
+
+1. 평소 업무에 쓰는 워크스페이스 폴더에서 Claude Code를 실행합니다.
+2. Claude Code 채팅창에 아래 프롬프트를 붙여 넣습니다.
+
+```
+royal-mcp를 설치하고 Claude Code에 연결해줘.
+- 저장소: royalnco/royal-mcp (https://github.com/royalnco/royal-mcp.git)
+- 설치 위치: C:\royal-mcp
+복제부터 패키지 설치, MCP 등록까지 README와 설치 스크립트를 보고 알아서 진행해줘.
+TENANT_ID·CLIENT_ID가 필요하면 그때 나에게 물어봐.
+```
+
+- 설치 위치(`C:\royal-mcp`)는 워크스페이스 밖으로 지정되어 있으므로 그대로 사용하세요. 워크스페이스(OneDrive 동기화 폴더) 안에 설치하면 가상환경 파일 수천 개가 동기화됩니다.
+- Claude가 명령어를 실행할 때마다 허용 여부를 묻습니다. 실행할 명령어를 확인한 뒤 허용하세요.
+- Claude가 `TENANT_ID`·`CLIENT_ID`를 물어보면 미리 받아 둔 값을 입력합니다.
+- Mac·Linux는 설치 위치를 `~/royal-mcp`로 바꿔서 입력하세요.
+- 등록을 마치면 Claude Code를 완전히 종료하고 다시 실행한 뒤 **'6. 첫 실행 및 MS365 로그인'**부터 이어서 진행합니다.
 
 ---
 
@@ -164,28 +186,26 @@ MS365 로그인 완료 후 인증 토큰은 로컬 파일(`token_cache.bin`)에 
 
 > **절대 Git 저장소에 커밋·공유하지 마세요.** 토큰 캐시 파일이 외부에 유출되면 본인 계정(이메일·캘린더·Teams 등)이 무단으로 접근될 수 있습니다.
 
-
-| 항목              | 내용                                                      |
-| ------------------- | ----------------------------------------------------------- |
+| 항목              | 내용                                                        |
+| ----------------- | ----------------------------------------------------------- |
 | 캐시 파일 위치    | `~/.royal-mcp/token_cache.bin` (사용자 홈 디렉터리)       |
 | PC 공유·양도 시  | `ms365 로그아웃해줘` 실행 후 인계 (캐시 파일 자동 삭제됨) |
-| 토큰 만료·초기화 | `ms365 로그아웃해줘` 후 `ms365 로그인해줘`로 재인증       |
-| 보안 사고 발생 시 | 즉시**정보관리팀**에게 연락                               |
+| 토큰 만료·초기화 | `ms365 로그아웃해줘` 후 `ms365 로그인해줘`로 재인증     |
+| 보안 사고 발생 시 | 즉시**정보관리팀**에게 연락                           |
 
 ---
 
 ## 8. 자주 발생하는 문제
 
-
-| 증상                                    | 해결                                                                                                                               |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `python` 명령 없음                      | [python.org](https://www.python.org/)에서 Python 3.11 이상 설치 (설치 시 **"Add Python to PATH"** 체크 필수) 후 PowerShell 재시작  |
-| `python` 입력 시 Microsoft Store가 열림 | Python이 설치되지 않은 상태. 위와 동일하게 설치                                                                                    |
-| `.\setup.ps1`가 CMD에서 실행 안 됨      | 명령 프롬프트(CMD) 대신**PowerShell**에서 실행                                                                                     |
-| `.\setup.ps1` 실행 오류 (권한)          | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 실행 후 재시도                                                               |
-| Claude Code에 MCP 도구가 안 보임        | `claude mcp list`로 등록 확인 후 Claude Code **재시작**                                                                            |
-| `/mcp` 목록에 `royal-mcp`가 안 보임     | 6단계 "연결 상태 확인" 참고 —`TENANT_ID`·`CLIENT_ID` 값 입력 여부와 `settings.local.json`의 `disabledMcpjsonServers` 설정을 확인 |
-| 토큰 만료 (기본 1시간)                  | 다시`ms365 로그인해줘` 요청                                                                                                        |
+| 증상                                      | 해결                                                                                                                                       |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `python` 명령 없음                      | [python.org](https://www.python.org/)에서 Python 3.11 이상 설치 (설치 시 **"Add Python to PATH"** 체크 필수) 후 PowerShell 재시작     |
+| `python` 입력 시 Microsoft Store가 열림 | Python이 설치되지 않은 상태. 위와 동일하게 설치                                                                                            |
+| `.\setup.ps1`가 CMD에서 실행 안 됨      | 명령 프롬프트(CMD) 대신**PowerShell**에서 실행                                                                                       |
+| `.\setup.ps1` 실행 오류 (권한)          | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 실행 후 재시도                                                                     |
+| Claude Code에 MCP 도구가 안 보임          | `claude mcp list`로 등록 확인 후 Claude Code **재시작**                                                                            |
+| `/mcp` 목록에 `royal-mcp`가 안 보임   | 6단계 "연결 상태 확인" 참고 —`TENANT_ID`·`CLIENT_ID` 값 입력 여부와 `settings.local.json`의 `disabledMcpjsonServers` 설정을 확인 |
+| 토큰 만료 (기본 1시간)                    | 다시`ms365 로그인해줘` 요청                                                                                                              |
 
 ---
 
